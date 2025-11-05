@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ridge Regression Prediction</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        .form-container { background: #f4f4f4; padding: 20px; border-radius: 8px; }
+        input[type="text"] { width: 95%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; }
+        input[type="submit"] { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Predict with Ridge Model</h1>
+    <div class="form-container">
+        <form action="/predictdata" method="post">
+            <!-- These inputs are based on the features from your dataset -->
+            <label for="Temperature">Temperature:</label><br>
+            <input type="text" id="Temperature" name="Temperature" placeholder="e.g., 32.6" required><br>
+
+            <label for="RH">Relative Humidity (RH):</label><br>
+            <input type="text" id="RH" name="RH" placeholder="e.g., 52" required><br>
+
+            <label for="Ws">Wind Speed (Ws):</label><br>
+            <input type="text" id="Ws" name="Ws" placeholder="e.g., 18" required><br>
+
+            <label for="Rain">Rain:</label><br>
+            <input type="text" id="Rain" name="Rain" placeholder="e.g., 0.0" required><br>
+
+            <label for="FFMC">Fine Fuel Moisture Code (FFMC):</label><br>
+            <input type="text" id="FFMC" name="FFMC" placeholder="e.g., 88.9" required><br>
+
+            <label for="DMC">Duff Moisture Code (DMC):</label><br>
+            <input type="text" id="DMC" name="DMC" placeholder="e.g., 12.9" required><br>
+
+            <label for="DC">Drought Code (DC):</label><br>
+            <input type="text" id="DC" name="DC" placeholder="e.g., 69.2" required><br>
+
+            <label for="ISI">Initial Spread Index (ISI):</label><br>
+            <input type="text" id="ISI" name="ISI" placeholder="e.g., 9.6" required><br>
+
+            <label for="BUI">Buildup Index (BUI):</label><br>
+            <input type="text" id="BUI" name="BUI" placeholder="e.g., 17.6" required><br>
+
+            <label for="Region">Region:</label><br>
+            <select id="Region" name="Region">
+                <option value="0">Bejaia</option>
+                <option value="1">Sidi-Bel Abbes</option>
+            </select><br><br>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+
+    {% if result %}
+        <h2>Prediction: {{ result }}</h2>
+    {% endif %}
+</body>
+</html>
